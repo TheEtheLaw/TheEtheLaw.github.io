@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home check test</title>
+<script>
+// Home's check test page (Ethan's Home launcher, Dec 19, 2026). Cloudflare's Turnstile test key 3x00000000000000000000FF
+// always asks for a click and lets any real click through. While the box is unticked, the page looks like a browser
+// check to Home's web engine (its title, and a #challenge-running element), so the engine's backup tap is what gets
+// it through; then the page moves on to passed.html.
+document.title = 'Just a moment...';
+function homeCheckPassed() { location.replace('passed.html'); }
+function homeCheckLoad() {
+  var go = function () { turnstile.render('#box', { sitekey: '3x00000000000000000000FF', callback: homeCheckPassed }); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+}
+</script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=homeCheckLoad" async defer></script>
+<style>body{font-family:sans-serif;margin:40px;color:#222;background:#fff}#box{margin-top:24px}</style>
+</head>
+<body>
+<h1>Home check test</h1>
+<p>A test page for Home's web engine: Cloudflare's test box, which always asks for a click.</p>
+<div id="box"></div>
+<script>
+document.getElementById('box').className = 'cf-turnstile';
+var run = document.createElement('div');
+run.id = 'challenge-running';
+document.body.appendChild(run);
+</script>
+</body>
+</html>
